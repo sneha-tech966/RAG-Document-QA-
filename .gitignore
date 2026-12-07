@@ -1,0 +1,28 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables & secrets
+.env
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Vector database & processed data
+data/processed/
+chroma_db/
+*.sqlite3
+
+# Eval outputs (keep .gitkeep if needed, ignore generated runs)
+eval/results/*.json
+eval/results/*.csv
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
