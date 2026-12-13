@@ -1,0 +1,29 @@
+[
+  {
+    "id": "q001",
+    "question": "What are the five key stages of RAG?",
+    "ground_truth_answer": "Loading, Indexing, Storing, Querying, and Evaluation.",
+    "source_doc": "doc 2.pdf",
+    "source_passage": "Loading",
+    "question_type": "fact",
+    "split": "dev"
+  },
+  {
+    "id": "q002",
+    "question": "What does the retriever do in RAG?",
+    "ground_truth_answer": "Given a user input, relevant splits are retrieved from storage using a retriever.",
+    "source_doc": "doc 3.pdf",
+    "source_passage": "relevant splits are retrieved from storage using a retriever",
+    "question_type": "fact",
+    "split": "dev"
+  },
+  {
+    "id": "q003",
+    "question": "What is the capital of Mars?",
+    "ground_truth_answer": "Unanswerable from the provided documents.",
+    "source_doc": "",
+    "source_passage": "",
+    "question_type": "unanswerable",
+    "split": "dev"
+  }
+]

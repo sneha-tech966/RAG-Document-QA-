@@ -5,6 +5,8 @@ env/
 
 # Environment variables & secrets
 .env
+.env.*
+!.env.example
 
 # Python caches
 __pycache__/
@@ -26,3 +28,13 @@ eval/results/*.csv
 .idea/
 .DS_Store
 Thumbs.db
+
+# Per-user uploaded files & manifests
+data/users/
+
+# Frontend (Node / Vite)
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
