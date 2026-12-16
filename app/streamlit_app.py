@@ -17,7 +17,9 @@ st.set_page_config(page_title="RAG Document Q&A", page_icon="📄", layout="wide
 
 @st.cache_resource
 def load_pipeline() -> RAGPipeline:
-    """Cache the RAGPipeline so models load only once."""
+    """Cache the RAGPipeline so models load only once; auto-ingest if ChromaDB is missing."""
+    if not Path("data/processed/chroma_db").exists():
+        run_ingestion("config.yaml")
     return RAGPipeline(config_path="config.yaml")
 
 
