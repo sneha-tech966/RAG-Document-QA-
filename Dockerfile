@@ -14,6 +14,6 @@ COPY data/raw/ data/raw/
 # Pre-ingest sample documents for Demo Mode
 RUN python -m src.ingest --config config.yaml
 
-EXPOSE 8000
+EXPOSE 7860
 
-CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "7860"]
