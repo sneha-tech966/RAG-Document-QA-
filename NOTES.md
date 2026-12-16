@@ -34,3 +34,9 @@
 - **UI (`app/streamlit_app.py`)**: Built a 2-tab Streamlit app with a re-ranker on/off sidebar toggle, source citations, expandable before/after chunk scores, and an Evaluation Results tab with metrics and charts.
 - **Tests (`tests/test_core.py`)**: Added `pytest` unit and smoke tests for chunking, retrieval metrics, refusal detection, and grounded generation.
 - **Docs (`README.md`)**: Added Mermaid architecture diagram, setup/usage instructions, and baseline vs. re-ranker results table.
+
+## V1 Full Evaluation (`dev` split, 29 questions, 2026-12-16)
+- **Results**: `recall@5 = 0.1429`, `MRR = 0.0952`, `avg_correctness = 4.00/5`, `faithfulness_rate = 0.8966`, `refusal_accuracy = 1.00`, `false_refusal_rate = 0.2857`, `avg_latency_s = 6.81s`.
+- **Observations**:
+  - `refusal_accuracy = 1.00` and `faithfulness_rate = 89.7%` show strong hallucination control.
+  - `false_refusal_rate = 28.6%` indicates `min_score_threshold = -2.0` is slightly strict for some answerable questions; lowering it (e.g. to `-3.5`) is a clear next tuning step.

@@ -50,14 +50,16 @@ flowchart LR
   pytest
   ```
 
-## Evaluation Results (`dev` split, 3-item template)
+## Evaluation Results (`dev` split, 29 questions)
 
-| Metric | Baseline (Dense Only) | + Re-ranker & Threshold |
-| :--- | :---: | :---: |
-| Recall@5 | 0.50 | 0.50 |
-| MRR | 0.50 | 0.50 |
-| Avg Correctness (1-5) | 4.67 | 4.33 |
-| Faithfulness Rate | 0.67 | **1.00** |
-| Refusal Accuracy | 1.00 | 1.00 |
-| False Refusal Rate | 0.00 | 0.00 |
-| Avg Latency (s) | 0.84 | 2.93 |
+| Metric | + Re-ranker & Threshold (V1) |
+| :--- | :---: |
+| Recall@1 | 0.0714 |
+| Recall@3 | 0.1429 |
+| Recall@5 | 0.1429 |
+| MRR | 0.0952 |
+| Avg Correctness (1-5) | **4.00** |
+| Faithfulness Rate | **89.7%** |
+| Refusal Accuracy | **100%** |
+| False Refusal Rate | 28.6% |
+| Avg Latency (s) | 6.81 |

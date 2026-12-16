@@ -14,7 +14,7 @@ REQUIRED_FIELDS = {
     "question_type",
     "split",
 }
-VALID_QUESTION_TYPES = {"fact", "multi_hop", "summary", "unanswerable"}
+UNANSWERABLE_TYPES = {"unanswerable", "adversarial", "false_premise"}
 VALID_SPLITS = {"dev", "test"}
 
 
@@ -51,14 +51,14 @@ def validate_eval_set(path: str | Path = "eval/eval_set.json") -> list[str]:
             seen_ids.add(entry_id)
 
         q_type = item.get("question_type")
-        if q_type not in VALID_QUESTION_TYPES:
-            errors.append(f"Entry {entry_id}: invalid question_type '{q_type}'")
+        if not isinstance(q_type, str) or not q_type.strip():
+            errors.append(f"Entry {entry_id}: missing question_type")
 
         split = item.get("split")
         if split not in VALID_SPLITS:
             errors.append(f"Entry {entry_id}: invalid split '{split}'")
 
-        if q_type != "unanswerable" and not item.get("source_doc"):
+        if q_type not in UNANSWERABLE_TYPES and not item.get("source_doc"):
             errors.append(f"Entry {entry_id}: answerable question must have source_doc")
 
     return errors

@@ -1,6 +1,7 @@
 """Provider-pluggable LLM interface."""
 
 import os
+import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
@@ -39,20 +40,30 @@ class GeminiLLM(BaseLLM):
         self.model_name = model_name
 
     def generate(self, prompt: str, temperature: float = 0.0, max_tokens: int = 512) -> LLMResponse:
-        response = self.client.models.generate_content(
-            model=self.model_name,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                temperature=temperature,
-                max_output_tokens=max_tokens,
-            ),
-        )
-        usage = response.usage_metadata
-        return LLMResponse(
-            text=(response.text or "").strip(),
-            input_tokens=getattr(usage, "prompt_token_count", 0) or 0,
-            output_tokens=getattr(usage, "candidates_token_count", 0) or 0,
-        )
+        for attempt in range(4):
+            try:
+                response = self.client.models.generate_content(
+                    model=self.model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        temperature=temperature,
+                        max_output_tokens=max_tokens,
+                    ),
+                )
+                usage = response.usage_metadata
+                return LLMResponse(
+                    text=(response.text or "").strip(),
+                    input_tokens=getattr(usage, "prompt_token_count", 0) or 0,
+                    output_tokens=getattr(usage, "candidates_token_count", 0) or 0,
+                )
+            except Exception as exc:
+                err_str = str(exc)
+                if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "503" in err_str or "UNAVAILABLE" in err_str:
+                    wait_s = 20 * (attempt + 1)
+                    time.sleep(wait_s)
+                    continue
+                raise
+        raise RuntimeError("Gemini API rate limit exceeded after retries.")
 
 
 def get_llm(provider: str | None = None, model_name: str = "gemini-3.5-flash-lite") -> BaseLLM:
